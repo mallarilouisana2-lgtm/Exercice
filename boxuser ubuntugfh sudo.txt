@@ -1,0 +1,164 @@
+boxuser@ubuntugfh:~$ sudo apt update
+[sudo] password for vboxuser: 
+Hit:1 http://ph.archive.ubuntu.com/ubuntu noble InRelease
+Hit:2 http://ph.archive.ubuntu.com/ubuntu noble-updates InRelease
+Hit:3 http://ph.archive.ubuntu.com/ubuntu noble-backports InRelease        
+Hit:4 http://security.ubuntu.com/ubuntu noble-security InRelease           
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+65 packages can be upgraded. Run 'apt list --upgradable' to see them.
+vboxuser@ubuntugfh:~$ sudo adduser admin1
+info: Adding user `admin1' ...
+info: Selecting UID/GID from range 1000 to 59999 ...
+info: Adding new group `admin1' (1001) ...
+info: Adding new user `admin1' (1001) with group `admin1 (1001)' ...
+info: Creating home directory `/home/admin1' ...
+info: Copying files from `/etc/skel' ...
+New password: 
+BAD PASSWORD: The password is shorter than 8 characters
+Retype new password: 
+passwd: password updated successfully
+Changing the user information for admin1
+Enter the new value, or press ENTER for the default
+	Full Name []: lou
+	Room Number []: 3
+	Work Phone []: 5
+	Home Phone []: 6
+	Other []: n/a
+Is the information correct? [Y/n] y
+info: Adding new user `admin1' to supplemental / extra groups `users' ...
+info: Adding user `admin1' to group `users' ...
+vboxuser@ubuntugfh:~$ sudo usermod -admin1
+usermod: homedir must be an absolute path
+vboxuser@ubuntugfh:~$ su - admin
+su: user admin does not exist or the user entry does not contain all the required fields
+vboxuser@ubuntugfh:~$ sudo adduser admin
+info: Adding user `admin' ...
+info: Selecting UID/GID from range 1000 to 59999 ...
+info: Adding new group `admin' (1002) ...
+info: Adding new user `admin' (1002) with group `admin (1002)' ...
+info: Creating home directory `/home/admin' ...
+info: Copying files from `/etc/skel' ...
+New password: 
+BAD PASSWORD: The password is shorter than 8 characters
+Retype new password: 
+passwd: password updated successfully
+Changing the user information for admin
+Enter the new value, or press ENTER for the default
+	Full Name []: r
+	Room Number []: 3
+	Work Phone []: 4
+	Home Phone []: 5
+	Other []: n/a
+Is the information correct? [Y/n] y
+info: Adding new user `admin' to supplemental / extra groups `users' ...
+info: Adding user `admin' to group `users' ...
+vboxuser@ubuntugfh:~$ sudo usermod -aG sudo admin
+vboxuser@ubuntugfh:~$ su - admin
+Password: 
+To run a command as administrator (user "root"), use "sudo <command>".
+See "man sudo_root" for details.
+
+admin@ubuntugfh:~$ sudo adduser staff1
+[sudo] password for admin: 
+info: Adding user `staff1' ...
+info: Selecting UID/GID from range 1000 to 59999 ...
+info: Adding new group `staff1' (1003) ...
+info: Adding new user `staff1' (1003) with group `staff1 (1003)' ...
+info: Creating home directory `/home/staff1' ...
+info: Copying files from `/etc/skel' ...
+New password: 
+BAD PASSWORD: The password is shorter than 8 characters
+Retype new password: 
+Sorry, passwords do not match.
+New password: 
+BAD PASSWORD: The password is shorter than 8 characters
+Retype new password: 
+passwd: password updated successfully
+Changing the user information for staff1
+Enter the new value, or press ENTER for the default
+	Full Name []: ty
+	Room Number []: 6
+	Work Phone []: 7
+	Home Phone []: 4
+	Other []: 6
+Is the information correct? [Y/n] n/a
+Changing the user information for staff1
+Enter the new value, or press ENTER for the default
+	Full Name [ty]: y
+	Room Number [6]: 35
+	Work Phone [7]: 5
+	Home Phone [4]: 3
+	Other [6]: n/a
+Is the information correct? [Y/n] y
+info: Adding new user `staff1' to supplemental / extra groups `users' ...
+info: Adding user `staff1' to group `users' ...
+admin@ubuntugfh:~$ sudo adduser staff2
+info: Adding user `staff2' ...
+info: Selecting UID/GID from range 1000 to 59999 ...
+info: Adding new group `staff2' (1004) ...
+info: Adding new user `staff2' (1004) with group `staff2 (1004)' ...
+info: Creating home directory `/home/staff2' ...
+info: Copying files from `/etc/skel' ...
+New password: 
+BAD PASSWORD: The password is shorter than 8 characters
+Retype new password: 
+passwd: password updated successfully
+Changing the user information for staff2
+Enter the new value, or press ENTER for the default
+	Full Name []: y
+	Room Number []: 1
+	Work Phone []: 1
+	Home Phone []: 1
+	Other []: n/a
+Is the information correct? [Y/n] y
+info: Adding new user `staff2' to supplemental / extra groups `users' ...
+info: Adding user `staff2' to group `users' ...
+admin@ubuntugfh:~$ sudo adduser staff3
+info: Adding user `staff3' ...
+info: Selecting UID/GID from range 1000 to 59999 ...
+info: Adding new group `staff3' (1005) ...
+info: Adding new user `staff3' (1005) with group `staff3 (1005)' ...
+info: Creating home directory `/home/staff3' ...
+info: Copying files from `/etc/skel' ...
+New password: 
+BAD PASSWORD: The password is shorter than 8 characters
+Retype new password: 
+passwd: password updated successfully
+Changing the user information for staff3
+Enter the new value, or press ENTER for the default
+	Full Name []: y
+	Room Number []: 3
+	Work Phone []: 4
+	Home Phone []: 5
+	Other []: n/a
+Is the information correct? [Y/n] y
+info: Adding new user `staff3' to supplemental / extra groups `users' ...
+info: Adding user `staff3' to group `users' ...
+admin@ubuntugfh:~$ mkdir backup
+admin@ubuntugfh:~$ cd backup
+admin@ubuntugfh:~/backup$ touch system_log.txt
+admin@ubuntugfh:~/backup$ ls
+system_log.txt
+admin@ubuntugfh:~/backup$ df -h
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs           1.2G  1.7M  1.2G   1% /run
+/dev/sda2        25G  5.4G   18G  23% /
+tmpfs           5.7G     0  5.7G   0% /dev/shm
+tmpfs           5.0M  8.0K  5.0M   1% /run/lock
+tmpfs           1.2G  156K  1.2G   1% /run/user/1000
+admin@ubuntugfh:~/backup$ free -m
+               total        used        free      shared  buff/cache   available
+Mem:           11512        1142        8830          32        1827       10369
+Swap:              0           0           0
+admin@ubuntugfh:~/backup$ df -h >> system_log.txt
+admin@ubuntugfh:~/backup$ free -m >> system_log.txt
+admin@ubuntugfh:~/backup$ df -h >> system_log.txt
+admin@ubuntugfh:~/backup$ free -m >> system_log.txt
+admin@ubuntugfh:~/backup$ psaux >> system_log.txt
+psaux: command not found
+admin@ubuntugfh:~/backup$ top >> system_log.txt
+
+
+
